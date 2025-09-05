@@ -1,0 +1,8 @@
+DRC Rules Export File for PCB: C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc
+RuleKind=SolderMaskExpansion|RuleName=ViaTenting|Scope=Board|Minimum=10.00
+RuleKind=Width|RuleName=SC50 Width|Scope=Board|Minimum=5.24
+RuleKind=MinimumAnnularRing|RuleName=MinimumAnnularRing|Scope=Board|Minimum=5.91
+RuleKind=ShortCircuit|RuleName=ShortCircuit|Scope=Board|Allowed=0
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion|Scope=Board|Minimum=1.97
+RuleKind=Width|RuleName=Width|Scope=Board|Minimum=3.94
+RuleKind=Clearance|RuleName=Clearance|Scope=Board|Minimum=5.00

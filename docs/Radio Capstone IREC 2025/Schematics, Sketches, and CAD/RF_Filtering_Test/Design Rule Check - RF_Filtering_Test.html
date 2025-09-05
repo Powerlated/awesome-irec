@@ -1,0 +1,877 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD24\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">1/22/2025</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">11:51:37 AM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:01</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc" class="file"><acronym title="C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc">C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">157</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">PCB Health Issues:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">7</td></tr>
+</table>
+</td>
+</table><a name="ID1S1UPT0MIZPJN0A1G1HXKPCCKJSAXYMM0DIFWWPGRXVDDDNRWAPO"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID2OOX3DMFTDWCN1IH21THMI3Q4JHB5WJJIDQSCDLL0OT10S2MYXU">Clearance Constraint (Gap=0.127mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDV3U0MHJGQK1SJJPNBGTZHTCSPAZ3QBV55XRIDMD55AFANRBUKPN">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDQWFPDBQIYKFWHGOCPRTL142X4KS5GCHVBLTKQLCB2F54ENUKG11C">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID0PX4IWLY3WBXHLLRKPCHBHN3KI5H0XNQG3Z0QMAFLSZ0VJPEFVP">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDKR0NLTRNUYD2PC1RVNJHWEV0RCYIAAZ32WXZRMC2KECYSHHAUKRE">Width Constraint (Min=0.133mm) (Max=0.266mm) (Preferred=0.254mm) (InNetClass('SC50'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDQGFE0IDTHWTYFVITU2ROSNMIMKDF3NSCFMUV0RHFR55K1C1LVDK">Width Constraint (Min=0.1mm) (Max=1mm) (Preferred=0.254mm) (InNet('No Net'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDBOVNSYWJR3DKOSLN2SPCONVWTOQRTS3A5VVZYVIDRTX52ZDOVZPE">Routing Layers(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDKYK2D4FPUOKHGK5CJUSPJ3EMWI4M3PSBH4CWSQDBIZSXQNVBDGCD">Routing Via (MinHoleWidth=0.15mm) (MaxHoleWidth=6.3mm) (PreferredHoleWidth=0.254mm) (MinWidth=0.25mm) (MaxWidth=6.45mm) (PreferedWidth=0.4mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5T3RULTRG0WJHP4Y5TXME0AYPEGYJ1QQZQX1POKRKXSYIRMCWCF">Differential Pairs Uncoupled Length using the Gap Constraints (Min=0.127mm) (Max=0.254mm) (Prefered=0.254mm)  and Width Constraints (Min=0.074mm) (Max=0.257mm) (Prefered=0.254mm) (InDifferentialPairClass('DIFF100'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID2JW0JXTQRFETMSLWGBLSIPEDF4Z4LAAW0HTHFHLFDSMGTIRLGOP">SMD Neck-Down Constraint (Percent=100%) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDKRYBLSYWWBUAJYIKEL3KSMEXAMNPLOPHAPRBLXHY5M4MUQHJOMGB">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDK4T35BQ5X2T2HUAK4VT1H33G3JTLZF5WV32VNGHNCFCNORLJJCOG">Minimum Annular Ring (Minimum=0.15mm) (All)</a></td>
+<td class="column2">152</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDDYIHQMSRAKRMDZDPU11HDCSN4EJVTK0YDB5US4JUBI5M1FGFA2UD">Hole Size Constraint (Min=0.15mm) (Max=7.62mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFQ5PCX0STST5KG4W3JAKHJ3XKPQHGEPBTCZGLGMG4O3Z4JJT3PPB">Pads and Vias to follow the Drill pairs settings</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDJ3Q3M3RDNC55G0PAYMU02GD5YGUZWDX4ZRTSLGVAJQR5JT2FUAM">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDTEI3RR3Y5EGHKLPFTSS24ZVVCFCZ35YZHFPGTRB1A4RLI44QPC1K">Minimum Solder Mask Sliver (Gap=0.1mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDDRT5UNRPGPWZG3S35Q5CUQOTILLKPGIS200SP0H1PLXU55I5LMDM">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID3GQVBSOFBCEBMNLSCY4JI3VCJIMP03WIDCS5HDDY0N20FFIGBZOH">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">5</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDGXSNBC2MYQWRMIDKIRV42GOSNCQVBBTDZXX0DPNN4W4RE1JIXD5I">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDEBN1E4JDER4WOM0WJVRSAHTPWP3QAY5XCDI4IOEHXWZH0SX5RSZK">Component Clearance Constraint ( Horizontal Gap = 0.254mm, Vertical Gap = 0.254mm ) (All),(All) </a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDY02RIAL2S1VWDYAY0RQ5MVVL5EDVBYEMAOTCQSFAU1BELVKAYFWB">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">157</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">PCB Health Issues</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDRRGUWLKEJIIWOVRXGPXD24EUFNY1PAWPIMMH20IUOTM00TVSMTWP">Reference Point Outside the Component Area</a></td>
+<td class="column2">7</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">7</td>
+</tr>
+</table><br><a name="IDTZBHSG1MOM3UFN4C3VHHB0XSCF2RMRIIZBILFCYELUHTRVA154D"><h2>Rule Violations</h2></a><a name="IDK4T35BQ5X2T2HUAK4VT1H33G3JTLZF5WV32VNGHNCFCNORLJJCOG"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Annular Ring (Minimum=0.15mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8062.845mil|Location2.X=8070mil|Location1.Y=4960.301mil|Location2.Y=4967.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8062.845mil|Location2.X=8070mil|Location1.Y=4960.301mil|Location2.Y=4967.457mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (15.302mm,13.449mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8068.453mil|Location2.X=8075.608mil|Location1.Y=4862.881mil|Location2.Y=4870.036mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8068.453mil|Location2.X=8075.608mil|Location1.Y=4862.881mil|Location2.Y=4870.036mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (15.444mm,10.975mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8100.247mil|Location2.X=8107.402mil|Location1.Y=4960.301mil|Location2.Y=4967.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8100.247mil|Location2.X=8107.402mil|Location1.Y=4960.301mil|Location2.Y=4967.457mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (16.252mm,13.449mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8105.855mil|Location2.X=8113.01mil|Location1.Y=4862.881mil|Location2.Y=4870.036mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8105.855mil|Location2.X=8113.01mil|Location1.Y=4862.881mil|Location2.Y=4870.036mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (16.394mm,10.975mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8127.73mil|Location2.X=8134.885mil|Location1.Y=4550.786mil|Location2.Y=4557.941mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8127.73mil|Location2.X=8134.885mil|Location1.Y=4550.786mil|Location2.Y=4557.941mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (16.95mm,3.048mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8128.669mil|Location2.X=8135.824mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8128.669mil|Location2.X=8135.824mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (16.973mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8128.669mil|Location2.X=8135.824mil|Location1.Y=4732.805mil|Location2.Y=4739.96mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8128.669mil|Location2.X=8135.824mil|Location1.Y=4732.805mil|Location2.Y=4739.96mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (16.973mm,7.671mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8129.607mil|Location2.X=8136.763mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8129.607mil|Location2.X=8136.763mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (16.997mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8137.648mil|Location2.X=8144.803mil|Location1.Y=4960.301mil|Location2.Y=4967.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8137.648mil|Location2.X=8144.803mil|Location1.Y=4960.301mil|Location2.Y=4967.457mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (17.202mm,13.449mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8143.256mil|Location2.X=8150.411mil|Location1.Y=4862.881mil|Location2.Y=4870.036mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8143.256mil|Location2.X=8150.411mil|Location1.Y=4862.881mil|Location2.Y=4870.036mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (17.344mm,10.975mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8175.05mil|Location2.X=8182.205mil|Location1.Y=4960.301mil|Location2.Y=4967.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8175.05mil|Location2.X=8182.205mil|Location1.Y=4960.301mil|Location2.Y=4967.457mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (18.152mm,13.449mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8180.658mil|Location2.X=8187.813mil|Location1.Y=4862.881mil|Location2.Y=4870.036mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8180.658mil|Location2.X=8187.813mil|Location1.Y=4862.881mil|Location2.Y=4870.036mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (18.294mm,10.975mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8201.939mil|Location2.X=8209.094mil|Location1.Y=4645.868mil|Location2.Y=4653.023mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8201.939mil|Location2.X=8209.094mil|Location1.Y=4645.868mil|Location2.Y=4653.023mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (18.835mm,5.463mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8202.878mil|Location2.X=8210.033mil|Location1.Y=5224.905mil|Location2.Y=5232.061mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8202.878mil|Location2.X=8210.033mil|Location1.Y=5224.905mil|Location2.Y=5232.061mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (18.858mm,20.17mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8212.451mil|Location2.X=8219.606mil|Location1.Y=4960.301mil|Location2.Y=4967.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8212.451mil|Location2.X=8219.606mil|Location1.Y=4960.301mil|Location2.Y=4967.457mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (19.102mm,13.449mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8218.059mil|Location2.X=8225.214mil|Location1.Y=4862.881mil|Location2.Y=4870.036mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8218.059mil|Location2.X=8225.214mil|Location1.Y=4862.881mil|Location2.Y=4870.036mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (19.244mm,10.975mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8255.429mil|Location2.X=8262.584mil|Location1.Y=4864.423mil|Location2.Y=4871.578mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8255.429mil|Location2.X=8262.584mil|Location1.Y=4864.423mil|Location2.Y=4871.578mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (20.193mm,11.014mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8257.275mil|Location2.X=8264.431mil|Location1.Y=4958.392mil|Location2.Y=4965.547mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8257.275mil|Location2.X=8264.431mil|Location1.Y=4958.392mil|Location2.Y=4965.547mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (20.24mm,13.401mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8265.322mil|Location2.X=8272.478mil|Location1.Y=4550.786mil|Location2.Y=4557.941mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8265.322mil|Location2.X=8272.478mil|Location1.Y=4550.786mil|Location2.Y=4557.941mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (20.444mm,3.048mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8266.261mil|Location2.X=8273.416mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8266.261mil|Location2.X=8273.416mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (20.468mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8266.261mil|Location2.X=8273.416mil|Location1.Y=4732.805mil|Location2.Y=4739.96mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8266.261mil|Location2.X=8273.416mil|Location1.Y=4732.805mil|Location2.Y=4739.96mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (20.468mm,7.671mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8267.2mil|Location2.X=8274.355mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8267.2mil|Location2.X=8274.355mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (20.492mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8287.759mil|Location2.X=8294.914mil|Location1.Y=4883.229mil|Location2.Y=4890.384mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8287.759mil|Location2.X=8294.914mil|Location1.Y=4883.229mil|Location2.Y=4890.384mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (21.014mm,11.492mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8289.306mil|Location2.X=8296.461mil|Location1.Y=4939.081mil|Location2.Y=4946.237mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8289.306mil|Location2.X=8296.461mil|Location1.Y=4939.081mil|Location2.Y=4946.237mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (21.054mm,12.91mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8327.441mil|Location2.X=8334.596mil|Location1.Y=4487.505mil|Location2.Y=4494.661mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8327.441mil|Location2.X=8334.596mil|Location1.Y=4487.505mil|Location2.Y=4494.661mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (22.022mm,1.44mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8334.652mil|Location2.X=8341.808mil|Location1.Y=5412.168mil|Location2.Y=5419.323mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8334.652mil|Location2.X=8341.808mil|Location1.Y=5412.168mil|Location2.Y=5419.323mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (22.205mm,24.927mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8339.531mil|Location2.X=8346.686mil|Location1.Y=4645.868mil|Location2.Y=4653.023mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8339.531mil|Location2.X=8346.686mil|Location1.Y=4645.868mil|Location2.Y=4653.023mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (22.329mm,5.463mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8340.47mil|Location2.X=8347.625mil|Location1.Y=5224.905mil|Location2.Y=5232.061mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8340.47mil|Location2.X=8347.625mil|Location1.Y=5224.905mil|Location2.Y=5232.061mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (22.353mm,20.17mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8353.702mil|Location2.X=8360.858mil|Location1.Y=4956.912mil|Location2.Y=4964.068mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8353.702mil|Location2.X=8360.858mil|Location1.Y=4956.912mil|Location2.Y=4964.068mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (22.689mm,13.363mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8393.676mil|Location2.X=8400.831mil|Location1.Y=4954.779mil|Location2.Y=4961.934mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8393.676mil|Location2.X=8400.831mil|Location1.Y=4954.779mil|Location2.Y=4961.934mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (23.705mm,13.309mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8398.974mil|Location2.X=8406.13mil|Location1.Y=5499.105mil|Location2.Y=5506.26mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8398.974mil|Location2.X=8406.13mil|Location1.Y=5499.105mil|Location2.Y=5506.26mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (23.839mm,27.135mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8402.915mil|Location2.X=8410.07mil|Location1.Y=4550.786mil|Location2.Y=4557.941mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8402.915mil|Location2.X=8410.07mil|Location1.Y=4550.786mil|Location2.Y=4557.941mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (23.939mm,3.048mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8403.853mil|Location2.X=8411.009mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8403.853mil|Location2.X=8411.009mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (23.963mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8403.853mil|Location2.X=8411.009mil|Location1.Y=4732.805mil|Location2.Y=4739.96mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8403.853mil|Location2.X=8411.009mil|Location1.Y=4732.805mil|Location2.Y=4739.96mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (23.963mm,7.671mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8404.792mil|Location2.X=8411.947mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8404.792mil|Location2.X=8411.947mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (23.987mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8417.033mil|Location2.X=8424.189mil|Location1.Y=4867.48mil|Location2.Y=4874.636mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8417.033mil|Location2.X=8424.189mil|Location1.Y=4867.48mil|Location2.Y=4874.636mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (24.298mm,11.092mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8440.577mil|Location2.X=8447.732mil|Location1.Y=4953.699mil|Location2.Y=4960.855mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8440.577mil|Location2.X=8447.732mil|Location1.Y=4953.699mil|Location2.Y=4960.855mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (24.896mm,13.282mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8454.435mil|Location2.X=8461.59mil|Location1.Y=4867.48mil|Location2.Y=4874.636mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8454.435mil|Location2.X=8461.59mil|Location1.Y=4867.48mil|Location2.Y=4874.636mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (25.248mm,11.092mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8458.448mil|Location2.X=8465.603mil|Location1.Y=5071.146mil|Location2.Y=5078.302mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8458.448mil|Location2.X=8465.603mil|Location1.Y=5071.146mil|Location2.Y=5078.302mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (25.35mm,16.265mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8465.033mil|Location2.X=8472.188mil|Location1.Y=4487.505mil|Location2.Y=4494.661mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8465.033mil|Location2.X=8472.188mil|Location1.Y=4487.505mil|Location2.Y=4494.661mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (25.517mm,1.44mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8472.245mil|Location2.X=8479.4mil|Location1.Y=5412.168mil|Location2.Y=5419.323mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8472.245mil|Location2.X=8479.4mil|Location1.Y=5412.168mil|Location2.Y=5419.323mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (25.7mm,24.927mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8478.062mil|Location2.X=8485.218mil|Location1.Y=5224.905mil|Location2.Y=5232.061mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8478.062mil|Location2.X=8485.218mil|Location1.Y=5224.905mil|Location2.Y=5232.061mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (25.848mm,20.17mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8491.835mil|Location2.X=8498.99mil|Location1.Y=4867.099mil|Location2.Y=4874.254mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8491.835mil|Location2.X=8498.99mil|Location1.Y=4867.099mil|Location2.Y=4874.254mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (26.198mm,11.082mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8513.406mil|Location2.X=8520.561mil|Location1.Y=5134.531mil|Location2.Y=5141.686mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8513.406mil|Location2.X=8520.561mil|Location1.Y=5134.531mil|Location2.Y=5141.686mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (26.746mm,17.875mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8527.36mil|Location2.X=8534.516mil|Location1.Y=4855.403mil|Location2.Y=4862.559mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8527.36mil|Location2.X=8534.516mil|Location1.Y=4855.403mil|Location2.Y=4862.559mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (27.1mm,10.785mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8536.857mil|Location2.X=8544.012mil|Location1.Y=4969.957mil|Location2.Y=4977.113mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8536.857mil|Location2.X=8544.012mil|Location1.Y=4969.957mil|Location2.Y=4977.113mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (27.341mm,13.694mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8542.384mil|Location2.X=8549.54mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8542.384mil|Location2.X=8549.54mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (27.482mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8551.787mil|Location2.X=8558.942mil|Location1.Y=4827.079mil|Location2.Y=4834.235mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8551.787mil|Location2.X=8558.942mil|Location1.Y=4827.079mil|Location2.Y=4834.235mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (27.721mm,10.065mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8560.331mil|Location2.X=8567.486mil|Location1.Y=4790.667mil|Location2.Y=4797.822mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8560.331mil|Location2.X=8567.486mil|Location1.Y=4790.667mil|Location2.Y=4797.822mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (27.938mm,9.141mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8571.006mil|Location2.X=8578.161mil|Location1.Y=4986.685mil|Location2.Y=4993.841mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8571.006mil|Location2.X=8578.161mil|Location1.Y=4986.685mil|Location2.Y=4993.841mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (28.209mm,14.119mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8580.307mil|Location2.X=8587.462mil|Location1.Y=4931.507mil|Location2.Y=4938.662mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8580.307mil|Location2.X=8587.462mil|Location1.Y=4931.507mil|Location2.Y=4938.662mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (28.445mm,12.718mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8602.625mil|Location2.X=8609.781mil|Location1.Y=4487.505mil|Location2.Y=4494.661mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8602.625mil|Location2.X=8609.781mil|Location1.Y=4487.505mil|Location2.Y=4494.661mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (29.012mm,1.44mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8608.399mil|Location2.X=8615.555mil|Location1.Y=4987.469mil|Location2.Y=4994.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8608.399mil|Location2.X=8615.555mil|Location1.Y=4987.469mil|Location2.Y=4994.625mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (29.159mm,14.139mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8609.544mil|Location2.X=8616.7mil|Location1.Y=4832.418mil|Location2.Y=4839.573mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8609.544mil|Location2.X=8616.7mil|Location1.Y=4832.418mil|Location2.Y=4839.573mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (29.188mm,10.201mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8613.629mil|Location2.X=8620.784mil|Location1.Y=4869.596mil|Location2.Y=4876.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8613.629mil|Location2.X=8620.784mil|Location1.Y=4869.596mil|Location2.Y=4876.751mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (29.291mm,11.145mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8617.708mil|Location2.X=8624.864mil|Location1.Y=4931.616mil|Location2.Y=4938.772mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8617.708mil|Location2.X=8624.864mil|Location1.Y=4931.616mil|Location2.Y=4938.772mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (29.395mm,12.721mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8620.147mil|Location2.X=8627.303mil|Location1.Y=5227.322mil|Location2.Y=5234.478mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8620.147mil|Location2.X=8627.303mil|Location1.Y=5227.322mil|Location2.Y=5234.478mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (29.457mm,20.232mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8645.801mil|Location2.X=8652.956mil|Location1.Y=4987.469mil|Location2.Y=4994.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8645.801mil|Location2.X=8652.956mil|Location1.Y=4987.469mil|Location2.Y=4994.625mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (30.109mm,14.139mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8651.03mil|Location2.X=8658.185mil|Location1.Y=4869.596mil|Location2.Y=4876.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8651.03mil|Location2.X=8658.185mil|Location1.Y=4869.596mil|Location2.Y=4876.751mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (30.241mm,11.145mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8655.11mil|Location2.X=8662.265mil|Location1.Y=4931.616mil|Location2.Y=4938.772mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8655.11mil|Location2.X=8662.265mil|Location1.Y=4931.616mil|Location2.Y=4938.772mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (30.345mm,12.721mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8674.159mil|Location2.X=8681.314mil|Location1.Y=5499.105mil|Location2.Y=5506.26mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8674.159mil|Location2.X=8681.314mil|Location1.Y=5499.105mil|Location2.Y=5506.26mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (30.829mm,27.135mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8679.038mil|Location2.X=8686.193mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8679.038mil|Location2.X=8686.193mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (30.953mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8683.202mil|Location2.X=8690.358mil|Location1.Y=4987.469mil|Location2.Y=4994.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8683.202mil|Location2.X=8690.358mil|Location1.Y=4987.469mil|Location2.Y=4994.625mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (31.059mm,14.139mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8688.432mil|Location2.X=8695.587mil|Location1.Y=4869.596mil|Location2.Y=4876.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8688.432mil|Location2.X=8695.587mil|Location1.Y=4869.596mil|Location2.Y=4876.751mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (31.191mm,11.145mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8692.511mil|Location2.X=8699.667mil|Location1.Y=4931.616mil|Location2.Y=4938.772mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8692.511mil|Location2.X=8699.667mil|Location1.Y=4931.616mil|Location2.Y=4938.772mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (31.295mm,12.721mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8720.604mil|Location2.X=8727.759mil|Location1.Y=4987.469mil|Location2.Y=4994.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8720.604mil|Location2.X=8727.759mil|Location1.Y=4987.469mil|Location2.Y=4994.625mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (32.009mm,14.139mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8725.833mil|Location2.X=8732.988mil|Location1.Y=4869.596mil|Location2.Y=4876.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8725.833mil|Location2.X=8732.988mil|Location1.Y=4869.596mil|Location2.Y=4876.751mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (32.141mm,11.145mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8729.913mil|Location2.X=8737.068mil|Location1.Y=4931.616mil|Location2.Y=4938.772mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8729.913mil|Location2.X=8737.068mil|Location1.Y=4931.616mil|Location2.Y=4938.772mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (32.245mm,12.721mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8740.217mil|Location2.X=8747.373mil|Location1.Y=4487.505mil|Location2.Y=4494.661mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8740.217mil|Location2.X=8747.373mil|Location1.Y=4487.505mil|Location2.Y=4494.661mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (32.507mm,1.44mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8752.308mil|Location2.X=8759.463mil|Location1.Y=4645.868mil|Location2.Y=4653.023mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8752.308mil|Location2.X=8759.463mil|Location1.Y=4645.868mil|Location2.Y=4653.023mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (32.814mm,5.463mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8753.247mil|Location2.X=8760.402mil|Location1.Y=5224.905mil|Location2.Y=5232.061mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8753.247mil|Location2.X=8760.402mil|Location1.Y=5224.905mil|Location2.Y=5232.061mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (32.838mm,20.17mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8761.844mil|Location2.X=8768.999mil|Location1.Y=4859.49mil|Location2.Y=4866.646mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8761.844mil|Location2.X=8768.999mil|Location1.Y=4859.49mil|Location2.Y=4866.646mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (33.056mm,10.889mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8778.051mil|Location2.X=8785.207mil|Location1.Y=4992.521mil|Location2.Y=4999.676mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8778.051mil|Location2.X=8785.207mil|Location1.Y=4992.521mil|Location2.Y=4999.676mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (33.468mm,14.268mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8811.751mil|Location2.X=8818.907mil|Location1.Y=5499.105mil|Location2.Y=5506.26mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8811.751mil|Location2.X=8818.907mil|Location1.Y=5499.105mil|Location2.Y=5506.26mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (34.324mm,27.135mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8816.63mil|Location2.X=8823.785mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8816.63mil|Location2.X=8823.785mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (34.448mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8816.63mil|Location2.X=8823.785mil|Location1.Y=4732.805mil|Location2.Y=4739.96mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8816.63mil|Location2.X=8823.785mil|Location1.Y=4732.805mil|Location2.Y=4739.96mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (34.448mm,7.671mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8877.81mil|Location2.X=8884.965mil|Location1.Y=4487.505mil|Location2.Y=4494.661mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8877.81mil|Location2.X=8884.965mil|Location1.Y=4487.505mil|Location2.Y=4494.661mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (36.002mm,1.44mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8894.196mil|Location2.X=8901.352mil|Location1.Y=4647.003mil|Location2.Y=4654.159mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8894.196mil|Location2.X=8901.352mil|Location1.Y=4647.003mil|Location2.Y=4654.159mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (36.418mm,5.491mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8924.773mil|Location2.X=8931.928mil|Location1.Y=4588.149mil|Location2.Y=4595.304mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8924.773mil|Location2.X=8931.928mil|Location1.Y=4588.149mil|Location2.Y=4595.304mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (37.194mm,3.997mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8946.135mil|Location2.X=8953.29mil|Location1.Y=4532.296mil|Location2.Y=4539.451mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8946.135mil|Location2.X=8953.29mil|Location1.Y=4532.296mil|Location2.Y=4539.451mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (37.737mm,2.578mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8954.222mil|Location2.X=8961.378mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8954.222mil|Location2.X=8961.378mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (37.943mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8954.222mil|Location2.X=8961.378mil|Location1.Y=4732.805mil|Location2.Y=4739.96mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8954.222mil|Location2.X=8961.378mil|Location1.Y=4732.805mil|Location2.Y=4739.96mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (37.943mm,7.671mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8955.161mil|Location2.X=8962.317mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8955.161mil|Location2.X=8962.317mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (37.966mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8962.175mil|Location2.X=8969.33mil|Location1.Y=4588.149mil|Location2.Y=4595.304mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8962.175mil|Location2.X=8969.33mil|Location1.Y=4588.149mil|Location2.Y=4595.304mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (38.144mm,3.997mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8971.788mil|Location2.X=8978.943mil|Location1.Y=5508.234mil|Location2.Y=5515.39mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8971.788mil|Location2.X=8978.943mil|Location1.Y=5508.234mil|Location2.Y=5515.39mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (38.389mm,27.367mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8976.642mil|Location2.X=8983.798mil|Location1.Y=4930.078mil|Location2.Y=4937.234mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8976.642mil|Location2.X=8983.798mil|Location1.Y=4930.078mil|Location2.Y=4937.234mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (38.512mm,12.682mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8983.536mil|Location2.X=8990.692mil|Location1.Y=4532.296mil|Location2.Y=4539.451mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8983.536mil|Location2.X=8990.692mil|Location1.Y=4532.296mil|Location2.Y=4539.451mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (38.687mm,2.578mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8989.817mil|Location2.X=8996.972mil|Location1.Y=4859.238mil|Location2.Y=4866.394mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8989.817mil|Location2.X=8996.972mil|Location1.Y=4859.238mil|Location2.Y=4866.394mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (38.847mm,10.882mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8999.576mil|Location2.X=9006.731mil|Location1.Y=4588.149mil|Location2.Y=4595.304mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8999.576mil|Location2.X=9006.731mil|Location1.Y=4588.149mil|Location2.Y=4595.304mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (39.094mm,3.997mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9015.402mil|Location2.X=9022.557mil|Location1.Y=4487.505mil|Location2.Y=4494.661mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9015.402mil|Location2.X=9022.557mil|Location1.Y=4487.505mil|Location2.Y=4494.661mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (39.496mm,1.44mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9020.938mil|Location2.X=9028.093mil|Location1.Y=4532.296mil|Location2.Y=4539.451mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9020.938mil|Location2.X=9028.093mil|Location1.Y=4532.296mil|Location2.Y=4539.451mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (39.637mm,2.578mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9024.677mil|Location2.X=9031.833mil|Location1.Y=4991.138mil|Location2.Y=4998.293mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9024.677mil|Location2.X=9031.833mil|Location1.Y=4991.138mil|Location2.Y=4998.293mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (39.732mm,14.232mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9027.093mil|Location2.X=9034.249mil|Location1.Y=4862.296mil|Location2.Y=4869.452mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9027.093mil|Location2.X=9034.249mil|Location1.Y=4862.296mil|Location2.Y=4869.452mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (39.793mm,10.96mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9036.978mil|Location2.X=9044.133mil|Location1.Y=4588.149mil|Location2.Y=4595.304mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9036.978mil|Location2.X=9044.133mil|Location1.Y=4588.149mil|Location2.Y=4595.304mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (40.044mm,3.997mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9058.339mil|Location2.X=9065.495mil|Location1.Y=4532.296mil|Location2.Y=4539.451mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9058.339mil|Location2.X=9065.495mil|Location1.Y=4532.296mil|Location2.Y=4539.451mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (40.587mm,2.578mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9060.322mil|Location2.X=9067.477mil|Location1.Y=4979.808mil|Location2.Y=4986.963mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9060.322mil|Location2.X=9067.477mil|Location1.Y=4979.808mil|Location2.Y=4986.963mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (40.637mm,13.945mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9061.64mil|Location2.X=9068.795mil|Location1.Y=4876.628mil|Location2.Y=4883.783mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9061.64mil|Location2.X=9068.795mil|Location1.Y=4876.628mil|Location2.Y=4883.783mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (40.671mm,11.324mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9074.379mil|Location2.X=9081.534mil|Location1.Y=4588.149mil|Location2.Y=4595.304mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9074.379mil|Location2.X=9081.534mil|Location1.Y=4588.149mil|Location2.Y=4595.304mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (40.994mm,3.997mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9086.936mil|Location2.X=9094.091mil|Location1.Y=5499.105mil|Location2.Y=5506.26mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9086.936mil|Location2.X=9094.091mil|Location1.Y=5499.105mil|Location2.Y=5506.26mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (41.313mm,27.135mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9090.369mil|Location2.X=9097.524mil|Location1.Y=4957.535mil|Location2.Y=4964.691mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9090.369mil|Location2.X=9097.524mil|Location1.Y=4957.535mil|Location2.Y=4964.691mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (41.401mm,13.379mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9091.815mil|Location2.X=9098.97mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9091.815mil|Location2.X=9098.97mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (41.437mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9092.033mil|Location2.X=9099.188mil|Location1.Y=4898.426mil|Location2.Y=4905.582mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9092.033mil|Location2.X=9099.188mil|Location1.Y=4898.426mil|Location2.Y=4905.582mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (41.443mm,11.878mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9094.789mil|Location2.X=9101.945mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9094.789mil|Location2.X=9101.945mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (41.513mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9095.74mil|Location2.X=9102.895mil|Location1.Y=4532.586mil|Location2.Y=4539.741mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9095.74mil|Location2.X=9102.895mil|Location1.Y=4532.586mil|Location2.Y=4539.741mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (41.537mm,2.585mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9111.568mil|Location2.X=9118.723mil|Location1.Y=4592.135mil|Location2.Y=4599.29mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9111.568mil|Location2.X=9118.723mil|Location1.Y=4592.135mil|Location2.Y=4599.29mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (41.939mm,4.098mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9127.573mil|Location2.X=9134.728mil|Location1.Y=4953.699mil|Location2.Y=4960.855mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9127.573mil|Location2.X=9134.728mil|Location1.Y=4953.699mil|Location2.Y=4960.855mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (42.346mm,13.282mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9129.351mil|Location2.X=9136.506mil|Location1.Y=4895.927mil|Location2.Y=4903.083mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9129.351mil|Location2.X=9136.506mil|Location1.Y=4895.927mil|Location2.Y=4903.083mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (42.391mm,11.814mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9132.396mil|Location2.X=9139.551mil|Location1.Y=4540.016mil|Location2.Y=4547.171mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9132.396mil|Location2.X=9139.551mil|Location1.Y=4540.016mil|Location2.Y=4547.171mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (42.468mm,2.774mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9142.708mil|Location2.X=9149.863mil|Location1.Y=4612.851mil|Location2.Y=4620.006mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9142.708mil|Location2.X=9149.863mil|Location1.Y=4612.851mil|Location2.Y=4620.006mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (42.73mm,4.624mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9156.685mil|Location2.X=9163.84mil|Location1.Y=4870.399mil|Location2.Y=4877.554mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9156.685mil|Location2.X=9163.84mil|Location1.Y=4870.399mil|Location2.Y=4877.554mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43.085mm,11.166mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9158.705mil|Location2.X=9165.86mil|Location1.Y=4683.675mil|Location2.Y=4690.831mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9158.705mil|Location2.X=9165.86mil|Location1.Y=4683.675mil|Location2.Y=4690.831mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43.136mm,6.423mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9158.705mil|Location2.X=9165.86mil|Location1.Y=4721.077mil|Location2.Y=4728.232mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9158.705mil|Location2.X=9165.86mil|Location1.Y=4721.077mil|Location2.Y=4728.232mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43.136mm,7.373mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9159.478mil|Location2.X=9166.634mil|Location1.Y=4646.282mil|Location2.Y=4653.437mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9159.478mil|Location2.X=9166.634mil|Location1.Y=4646.282mil|Location2.Y=4653.437mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43.156mm,5.473mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9160.206mil|Location2.X=9167.361mil|Location1.Y=5412.168mil|Location2.Y=5419.323mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9160.206mil|Location2.X=9167.361mil|Location1.Y=5412.168mil|Location2.Y=5419.323mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43.174mm,24.927mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9160.788mil|Location2.X=9167.943mil|Location1.Y=4833.223mil|Location2.Y=4840.379mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9160.788mil|Location2.X=9167.943mil|Location1.Y=4833.223mil|Location2.Y=4840.379mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43.189mm,10.221mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9160.788mil|Location2.X=9167.943mil|Location1.Y=4758.42mil|Location2.Y=4765.576mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9160.788mil|Location2.X=9167.943mil|Location1.Y=4758.42mil|Location2.Y=4765.576mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43.189mm,8.321mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9160.788mil|Location2.X=9167.943mil|Location1.Y=4795.822mil|Location2.Y=4802.977mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9160.788mil|Location2.X=9167.943mil|Location1.Y=4795.822mil|Location2.Y=4802.977mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43.189mm,9.271mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9163.033mil|Location2.X=9170.188mil|Location1.Y=4941.806mil|Location2.Y=4948.962mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9163.033mil|Location2.X=9170.188mil|Location1.Y=4941.806mil|Location2.Y=4948.962mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43.246mm,12.979mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9165.085mil|Location2.X=9172.24mil|Location1.Y=5042.887mil|Location2.Y=5050.042mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9165.085mil|Location2.X=9172.24mil|Location1.Y=5042.887mil|Location2.Y=5050.042mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43.298mm,15.547mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9165.275mil|Location2.X=9172.431mil|Location1.Y=4557.843mil|Location2.Y=4564.998mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9165.275mil|Location2.X=9172.431mil|Location1.Y=4557.843mil|Location2.Y=4564.998mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43.303mm,3.227mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9168.059mil|Location2.X=9175.215mil|Location1.Y=5224.905mil|Location2.Y=5232.061mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9168.059mil|Location2.X=9175.215mil|Location1.Y=5224.905mil|Location2.Y=5232.061mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43.374mm,20.17mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9191.66mil|Location2.X=9198.816mil|Location1.Y=4584.351mil|Location2.Y=4591.507mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9191.66mil|Location2.X=9198.816mil|Location1.Y=4584.351mil|Location2.Y=4591.507mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43.973mm,3.9mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9191.98mil|Location2.X=9199.136mil|Location1.Y=4918.123mil|Location2.Y=4925.278mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9191.98mil|Location2.X=9199.136mil|Location1.Y=4918.123mil|Location2.Y=4925.278mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43.982mm,12.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9153.336mil|Location2.X=9160.492mil|Location1.Y=4485.402mil|Location2.Y=4492.557mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9153.336mil|Location2.X=9160.492mil|Location1.Y=4485.402mil|Location2.Y=4492.557mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (43mm,1.387mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9209.18mil|Location2.X=9216.335mil|Location1.Y=4617.396mil|Location2.Y=4624.551mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9209.18mil|Location2.X=9216.335mil|Location1.Y=4617.396mil|Location2.Y=4624.551mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (44.418mm,4.739mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9210.661mil|Location2.X=9217.816mil|Location1.Y=4885.72mil|Location2.Y=4892.876mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9210.661mil|Location2.X=9217.816mil|Location1.Y=4885.72mil|Location2.Y=4892.876mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (44.456mm,11.555mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9216.641mil|Location2.X=9223.796mil|Location1.Y=4848.8mil|Location2.Y=4855.955mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9216.641mil|Location2.X=9223.796mil|Location1.Y=4848.8mil|Location2.Y=4855.955mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (44.608mm,10.617mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9216.641mil|Location2.X=9223.796mil|Location1.Y=4773.997mil|Location2.Y=4781.152mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9216.641mil|Location2.X=9223.796mil|Location1.Y=4773.997mil|Location2.Y=4781.152mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (44.608mm,8.717mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9216.641mil|Location2.X=9223.796mil|Location1.Y=4811.398mil|Location2.Y=4818.554mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9216.641mil|Location2.X=9223.796mil|Location1.Y=4811.398mil|Location2.Y=4818.554mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (44.608mm,9.667mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9224.528mil|Location2.X=9231.683mil|Location1.Y=5499.105mil|Location2.Y=5506.26mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9224.528mil|Location2.X=9231.683mil|Location1.Y=5499.105mil|Location2.Y=5506.26mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (44.808mm,27.135mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9232.381mil|Location2.X=9239.537mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9232.381mil|Location2.X=9239.537mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (45.008mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9286.234mil|Location2.X=9293.389mil|Location1.Y=4672.782mil|Location2.Y=4679.937mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9286.234mil|Location2.X=9293.389mil|Location1.Y=4672.782mil|Location2.Y=4679.937mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (46.376mm,6.146mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9290.587mil|Location2.X=9297.742mil|Location1.Y=4487.505mil|Location2.Y=4494.661mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9290.587mil|Location2.X=9297.742mil|Location1.Y=4487.505mil|Location2.Y=4494.661mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (46.486mm,1.44mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9290.587mil|Location2.X=9297.742mil|Location1.Y=4728.635mil|Location2.Y=4735.79mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9290.587mil|Location2.X=9297.742mil|Location1.Y=4728.635mil|Location2.Y=4735.79mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (46.486mm,7.565mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9323.521mil|Location2.X=9330.676mil|Location1.Y=4669.858mil|Location2.Y=4677.013mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9323.521mil|Location2.X=9330.676mil|Location1.Y=4669.858mil|Location2.Y=4677.013mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (47.323mm,6.072mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9326.773mil|Location2.X=9333.928mil|Location1.Y=4738.092mil|Location2.Y=4745.247mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9326.773mil|Location2.X=9333.928mil|Location1.Y=4738.092mil|Location2.Y=4745.247mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (47.405mm,7.805mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9356.382mil|Location2.X=9363.538mil|Location1.Y=4651.998mil|Location2.Y=4659.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9356.382mil|Location2.X=9363.538mil|Location1.Y=4651.998mil|Location2.Y=4659.153mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (48.157mm,5.618mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9362.083mil|Location2.X=9369.238mil|Location1.Y=4512.978mil|Location2.Y=4520.134mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9362.083mil|Location2.X=9369.238mil|Location1.Y=4512.978mil|Location2.Y=4520.134mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (48.302mm,2.087mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9362.418mil|Location2.X=9369.573mil|Location1.Y=4749.418mil|Location2.Y=4756.574mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9362.418mil|Location2.X=9369.573mil|Location1.Y=4749.418mil|Location2.Y=4756.574mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (48.311mm,8.093mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9393.784mil|Location2.X=9400.939mil|Location1.Y=4651.998mil|Location2.Y=4659.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9393.784mil|Location2.X=9400.939mil|Location1.Y=4651.998mil|Location2.Y=4659.153mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (49.107mm,5.618mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9399.819mil|Location2.X=9406.975mil|Location1.Y=4749.418mil|Location2.Y=4756.574mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9399.819mil|Location2.X=9406.975mil|Location1.Y=4749.418mil|Location2.Y=4756.574mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (49.261mm,8.093mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9431.185mil|Location2.X=9438.341mil|Location1.Y=4651.998mil|Location2.Y=4659.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9431.185mil|Location2.X=9438.341mil|Location1.Y=4651.998mil|Location2.Y=4659.153mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (50.057mm,5.618mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9437.221mil|Location2.X=9444.376mil|Location1.Y=4749.418mil|Location2.Y=4756.574mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9437.221mil|Location2.X=9444.376mil|Location1.Y=4749.418mil|Location2.Y=4756.574mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (50.211mm,8.093mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9440.27mil|Location2.X=9447.425mil|Location1.Y=5042.887mil|Location2.Y=5050.042mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9440.27mil|Location2.X=9447.425mil|Location1.Y=5042.887mil|Location2.Y=5050.042mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (50.288mm,15.547mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9468.587mil|Location2.X=9475.742mil|Location1.Y=4651.998mil|Location2.Y=4659.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9468.587mil|Location2.X=9475.742mil|Location1.Y=4651.998mil|Location2.Y=4659.153mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (51.007mm,5.618mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9474.622mil|Location2.X=9481.778mil|Location1.Y=4749.418mil|Location2.Y=4756.574mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9474.622mil|Location2.X=9481.778mil|Location1.Y=4749.418mil|Location2.Y=4756.574mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (51.161mm,8.093mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9504.592mil|Location2.X=9511.747mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9504.592mil|Location2.X=9511.747mil|Location1.Y=5129.823mil|Location2.Y=5136.979mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (51.922mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9505.53mil|Location2.X=9512.686mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9505.53mil|Location2.X=9512.686mil|Location1.Y=5311.842mil|Location2.Y=5318.997mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (51.946mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9505.988mil|Location2.X=9513.144mil|Location1.Y=4651.998mil|Location2.Y=4659.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9505.988mil|Location2.X=9513.144mil|Location1.Y=4651.998mil|Location2.Y=4659.153mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (51.957mm,5.618mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9512.024mil|Location2.X=9519.179mil|Location1.Y=4749.418mil|Location2.Y=4756.574mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9512.024mil|Location2.X=9519.179mil|Location1.Y=4749.418mil|Location2.Y=4756.574mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (52.111mm,8.093mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9543.39mil|Location2.X=9550.545mil|Location1.Y=4651.998mil|Location2.Y=4659.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9543.39mil|Location2.X=9550.545mil|Location1.Y=4651.998mil|Location2.Y=4659.153mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (52.907mm,5.618mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9549.41mil|Location2.X=9556.565mil|Location1.Y=4748.346mil|Location2.Y=4755.502mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9549.41mil|Location2.X=9556.565mil|Location1.Y=4748.346mil|Location2.Y=4755.502mil|Absolute=True">Minimum Annular Ring: (0.075mm &lt; 0.15mm) Via (53.06mm,8.066mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID3GQVBSOFBCEBMNLSCY4JI3VCJIMP03WIDCS5HDDY0N20FFIGBZOH"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9219.309mil|Location2.X=9230.559mil|Location1.Y=5243.716mil|Location2.Y=5254.966mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9219.309mil|Location2.X=9230.559mil|Location1.Y=5243.716mil|Location2.Y=5254.966mil|Absolute=True">Silk To Silk Clearance Constraint: (0.176mm &lt; 0.254mm) Between Arc (44.495mm,20.642mm) on Top Overlay And Text "U3" (44.709mm,21.043mm) on Top Overlay Silk Text to Silk Clearance [0.176mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8757.344mil|Location2.X=8768.594mil|Location1.Y=4983.405mil|Location2.Y=4994.655mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8757.344mil|Location2.X=8768.594mil|Location1.Y=4983.405mil|Location2.Y=4994.655mil|Absolute=True">Silk To Silk Clearance Constraint: (0.243mm &lt; 0.254mm) Between Text "C1" (32.867mm,14.524mm) on Top Overlay And Track (32.864mm,14.054mm)(33.864mm,14.054mm) on Top Overlay Silk Text to Silk Clearance [0.243mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8877.479mil|Location2.X=8888.729mil|Location1.Y=4814.177mil|Location2.Y=4825.427mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8877.479mil|Location2.X=8888.729mil|Location1.Y=4814.177mil|Location2.Y=4825.427mil|Absolute=True">Silk To Silk Clearance Constraint: (0.244mm &lt; 0.254mm) Between Text "C2" (35.813mm,9.015mm) on Top Overlay And Text "C3" (34.527mm,9.452mm) on Top Overlay Silk Text to Silk Clearance [0.244mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8826.495mil|Location2.X=8837.745mil|Location1.Y=4647.151mil|Location2.Y=4658.401mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8826.495mil|Location2.X=8837.745mil|Location1.Y=4647.151mil|Location2.Y=4658.401mil|Absolute=True">Silk To Silk Clearance Constraint: (0.123mm &lt; 0.254mm) Between Text "C8" (34.623mm,5.923mm) on Top Overlay And Track (34.726mm,5.573mm)(35.726mm,5.573mm) on Top Overlay Silk Text to Silk Clearance [0.123mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8884.174mil|Location2.X=8895.424mil|Location1.Y=4521.482mil|Location2.Y=4532.732mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8884.174mil|Location2.X=8895.424mil|Location1.Y=4521.482mil|Location2.Y=4532.732mil|Absolute=True">Silk To Silk Clearance Constraint: (0.209mm &lt; 0.254mm) Between Text "L7" (34.714mm,1.781mm) on Top Overlay And Track (36.42mm,2.387mm)(36.42mm,3.387mm) on Top Overlay Silk Text to Silk Clearance [0.209mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDZZNEBAWU5B42D4F1TRG4FGRHNDUPRHRX5YNLGWJ5WPN0ESVX1USI"><h2>PCB Health Issues</h2></a><a name="IDRRGUWLKEJIIWOVRXGPXD24EUFNY1PAWPIMMH20IUOTM00TVSMTWP"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="health">Reference Point Outside the Component Area</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8816.664mil|Location2.X=8890.691mil|Location1.Y=4487.117mil|Location2.Y=4582.152mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8816.664mil|Location2.X=8890.691mil|Location1.Y=4487.117mil|Location2.Y=4582.152mil|Absolute=True">Reference point outside the component area: SMT Small Component L7-19nH 0402 (1305.212mm,1273.362mm) on Signal 1</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8665.418mil|Location2.X=8735.402mil|Location1.Y=4536.481mil|Location2.Y=4633.84mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8665.418mil|Location2.X=8735.402mil|Location1.Y=4536.481mil|Location2.Y=4633.84mil|Absolute=True">Reference point outside the component area: SMT Small Component L6-33nH 0402 (1301.405mm,1273.36mm) on Signal 1</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8567.961mil|Location2.X=8688.855mil|Location1.Y=4649.27mil|Location2.Y=4716.514mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8567.961mil|Location2.X=8688.855mil|Location1.Y=4649.27mil|Location2.Y=4716.514mil|Absolute=True">Reference point outside the component area: SMT Small Component L5-19nH 0402 (1298.62mm,-1263.5mm) on Signal 1</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8958.223mil|Location2.X=9028.207mil|Location1.Y=4821.478mil|Location2.Y=4914.397mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8958.223mil|Location2.X=9028.207mil|Location1.Y=4821.478mil|Location2.Y=4914.397mil|Absolute=True">Reference point outside the component area: SMT Small Component L4-56nH 0402 (1308.841mm,1281.801mm) on Signal 1</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8810.635mil|Location2.X=8880.619mil|Location1.Y=4937.228mil|Location2.Y=5054.499mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8810.635mil|Location2.X=8880.619mil|Location1.Y=4937.228mil|Location2.Y=5054.499mil|Absolute=True">Reference point outside the component area: SMT Small Component L3-56nH 0402 (-1234.813mm,1283.814mm) on Signal 1</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8882.903mil|Location2.X=8952.887mil|Location1.Y=4938.357mil|Location2.Y=5055.628mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8882.903mil|Location2.X=8952.887mil|Location1.Y=4938.357mil|Location2.Y=5055.628mil|Absolute=True">Reference point outside the component area: SMT Small Component L2-56nH 0402 (-1233.071mm,1283.842mm) on Signal 1</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8743.404mil|Location2.X=8810.648mil|Location1.Y=4812.138mil|Location2.Y=4916.365mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8743.404mil|Location2.X=8810.648mil|Location1.Y=4812.138mil|Location2.Y=4916.365mil|Absolute=True">Reference point outside the component area: SMT Small Component L1-56nH 0402 (1303.351mm,1281.851mm) on Signal 1</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

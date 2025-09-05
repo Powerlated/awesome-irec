@@ -1,0 +1,240 @@
+Protel Design System Design Rule Check
+PCB File : C:\Users\Public\Documents\Altium\25-F05-003-02 Radio RF Test Board\RF_Filtering_Test.PcbDoc
+Date     : 1/22/2025
+Time     : 11:51:37 AM
+
+Processing Rule : Clearance Constraint (Gap=0.127mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+Rule Violations :0
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.133mm) (Max=0.266mm) (Preferred=0.254mm) (InNetClass('SC50'))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.1mm) (Max=1mm) (Preferred=0.254mm) (InNet('No Net'))
+Rule Violations :0
+
+Processing Rule : Routing Layers(All)
+Rule Violations :0
+
+Processing Rule : Routing Via (MinHoleWidth=0.15mm) (MaxHoleWidth=6.3mm) (PreferredHoleWidth=0.254mm) (MinWidth=0.25mm) (MaxWidth=6.45mm) (PreferedWidth=0.4mm) (All)
+Rule Violations :0
+
+Processing Rule : Differential Pairs Uncoupled Length using the Gap Constraints (Min=0.127mm) (Max=0.254mm) (Prefered=0.254mm)  and Width Constraints (Min=0.074mm) (Max=0.257mm) (Prefered=0.254mm) (InDifferentialPairClass('DIFF100'))
+Rule Violations :0
+
+Processing Rule : SMD Neck-Down Constraint (Percent=100%) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Minimum Annular Ring (Minimum=0.15mm) (All)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (15.302mm,13.449mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (15.444mm,10.975mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (16.252mm,13.449mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (16.394mm,10.975mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (16.95mm,3.048mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (16.973mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (16.973mm,7.671mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (16.997mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (17.202mm,13.449mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (17.344mm,10.975mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (18.152mm,13.449mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (18.294mm,10.975mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (18.835mm,5.463mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (18.858mm,20.17mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (19.102mm,13.449mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (19.244mm,10.975mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (20.193mm,11.014mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (20.24mm,13.401mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (20.444mm,3.048mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (20.468mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (20.468mm,7.671mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (20.492mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (21.014mm,11.492mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (21.054mm,12.91mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (22.022mm,1.44mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (22.205mm,24.927mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (22.329mm,5.463mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (22.353mm,20.17mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (22.689mm,13.363mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (23.705mm,13.309mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (23.839mm,27.135mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (23.939mm,3.048mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (23.963mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (23.963mm,7.671mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (23.987mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (24.298mm,11.092mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (24.896mm,13.282mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (25.248mm,11.092mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (25.35mm,16.265mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (25.517mm,1.44mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (25.7mm,24.927mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (25.848mm,20.17mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (26.198mm,11.082mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (26.746mm,17.875mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (27.1mm,10.785mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (27.341mm,13.694mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (27.482mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (27.721mm,10.065mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (27.938mm,9.141mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (28.209mm,14.119mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (28.445mm,12.718mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (29.012mm,1.44mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (29.159mm,14.139mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (29.188mm,10.201mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (29.291mm,11.145mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (29.395mm,12.721mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (29.457mm,20.232mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (30.109mm,14.139mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (30.241mm,11.145mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (30.345mm,12.721mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (30.829mm,27.135mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (30.953mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (31.059mm,14.139mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (31.191mm,11.145mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (31.295mm,12.721mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (32.009mm,14.139mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (32.141mm,11.145mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (32.245mm,12.721mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (32.507mm,1.44mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (32.814mm,5.463mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (32.838mm,20.17mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (33.056mm,10.889mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (33.468mm,14.268mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (34.324mm,27.135mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (34.448mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (34.448mm,7.671mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (36.002mm,1.44mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (36.418mm,5.491mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (37.194mm,3.997mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (37.737mm,2.578mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (37.943mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (37.943mm,7.671mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (37.966mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (38.144mm,3.997mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (38.389mm,27.367mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (38.512mm,12.682mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (38.687mm,2.578mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (38.847mm,10.882mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (39.094mm,3.997mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (39.496mm,1.44mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (39.637mm,2.578mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (39.732mm,14.232mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (39.793mm,10.96mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (40.044mm,3.997mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (40.587mm,2.578mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (40.637mm,13.945mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (40.671mm,11.324mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (40.994mm,3.997mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (41.313mm,27.135mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (41.401mm,13.379mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (41.437mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (41.443mm,11.878mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (41.513mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (41.537mm,2.585mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (41.939mm,4.098mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (42.346mm,13.282mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (42.391mm,11.814mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (42.468mm,2.774mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (42.73mm,4.624mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43.085mm,11.166mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43.136mm,6.423mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43.136mm,7.373mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43.156mm,5.473mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43.174mm,24.927mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43.189mm,10.221mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43.189mm,8.321mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43.189mm,9.271mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43.246mm,12.979mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43.298mm,15.547mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43.303mm,3.227mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43.374mm,20.17mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43.973mm,3.9mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43.982mm,12.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (43mm,1.387mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (44.418mm,4.739mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (44.456mm,11.555mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (44.608mm,10.617mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (44.608mm,8.717mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (44.608mm,9.667mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (44.808mm,27.135mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (45.008mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (46.376mm,6.146mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (46.486mm,1.44mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (46.486mm,7.565mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (47.323mm,6.072mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (47.405mm,7.805mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (48.157mm,5.618mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (48.302mm,2.087mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (48.311mm,8.093mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (49.107mm,5.618mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (49.261mm,8.093mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (50.057mm,5.618mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (50.211mm,8.093mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (50.288mm,15.547mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (51.007mm,5.618mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (51.161mm,8.093mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (51.922mm,17.755mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (51.946mm,22.378mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (51.957mm,5.618mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (52.111mm,8.093mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (52.907mm,5.618mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+   Violation between Minimum Annular Ring: (0.075mm < 0.15mm) Via (53.06mm,8.066mm) from Signal 1 to 5V Power (Annular Ring=0.075mm) On (Top Layer)
+Rule Violations :152
+
+Processing Rule : Hole Size Constraint (Min=0.15mm) (Max=7.62mm) (All)
+Rule Violations :0
+
+Processing Rule : Pads and Vias to follow the Drill pairs settings
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=0.254mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)
+Rule Violations :0
+
+Processing Rule : Silk to Silk (Clearance=0.254mm) (All),(All)
+   Violation between Silk To Silk Clearance Constraint: (0.176mm < 0.254mm) Between Arc (44.495mm,20.642mm) on Top Overlay And Text "U3" (44.709mm,21.043mm) on Top Overlay Silk Text to Silk Clearance [0.176mm]
+   Violation between Silk To Silk Clearance Constraint: (0.243mm < 0.254mm) Between Text "C1" (32.867mm,14.524mm) on Top Overlay And Track (32.864mm,14.054mm)(33.864mm,14.054mm) on Top Overlay Silk Text to Silk Clearance [0.243mm]
+   Violation between Silk To Silk Clearance Constraint: (0.244mm < 0.254mm) Between Text "C2" (35.813mm,9.015mm) on Top Overlay And Text "C3" (34.527mm,9.452mm) on Top Overlay Silk Text to Silk Clearance [0.244mm]
+   Violation between Silk To Silk Clearance Constraint: (0.123mm < 0.254mm) Between Text "C8" (34.623mm,5.923mm) on Top Overlay And Track (34.726mm,5.573mm)(35.726mm,5.573mm) on Top Overlay Silk Text to Silk Clearance [0.123mm]
+   Violation between Silk To Silk Clearance Constraint: (0.209mm < 0.254mm) Between Text "L7" (34.714mm,1.781mm) on Top Overlay And Track (36.42mm,2.387mm)(36.42mm,3.387mm) on Top Overlay Silk Text to Silk Clearance [0.209mm]
+Rule Violations :5
+
+Processing Rule : Net Antennae (Tolerance=0mm) (All)
+Rule Violations :0
+
+Processing Rule : Component Clearance Constraint ( Horizontal Gap = 0.254mm, Vertical Gap = 0.254mm ) (All),(All) 
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)
+Rule Violations :0
+
+PCB Health Issue Category : Reference Point Outside the Component Area
+   Reference point outside the component area: SMT Small Component L7-19nH 0402 (1305.212mm,1273.362mm) on Signal 1
+   Reference point outside the component area: SMT Small Component L6-33nH 0402 (1301.405mm,1273.36mm) on Signal 1
+   Reference point outside the component area: SMT Small Component L5-19nH 0402 (1298.62mm,-1263.5mm) on Signal 1
+   Reference point outside the component area: SMT Small Component L4-56nH 0402 (1308.841mm,1281.801mm) on Signal 1
+   Reference point outside the component area: SMT Small Component L3-56nH 0402 (-1234.813mm,1283.814mm) on Signal 1
+   Reference point outside the component area: SMT Small Component L2-56nH 0402 (-1233.071mm,1283.842mm) on Signal 1
+   Reference point outside the component area: SMT Small Component L1-56nH 0402 (1303.351mm,1281.851mm) on Signal 1
+Issues :7
+
+
+Violations Detected : 157
+Waived Violations : 0
+PCB Health Issues : 7
+Time Elapsed        : 00:00:01

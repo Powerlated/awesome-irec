@@ -1,0 +1,12 @@
+Output: NC Drill Files
+Type  : NC Drill
+From  : Project [25-F05-003-01 Radio RF Test Board.PrjPcb]
+   Generated File[RF_Filtering_Test.TXT]
+   Generated File[RF_Filtering_Test.LDP]
+   Generated File[RF_Filtering_Test.DRR]
+
+
+Files Generated   : 3
+Documents Printed : 0
+
+Finished Output Generation At 11:52:41 AM On 1/22/2025

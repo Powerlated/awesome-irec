@@ -1,0 +1,362 @@
+*************************************************************
+FileName = RF_Filtering_Test.GBR
+AutoAperture = True
+*************************************************************
+Generating : Top Overlay
+      File : RF_Filtering_Test.GTO
+
+    Adding Layer      : Top Overlay
+
+
+Used DCodes :
+    D10
+    D11
+    D12
+*************************************************************
+
+*************************************************************
+Generating : Bottom Pad Master
+      File : RF_Filtering_Test.GPB
+
+    Adding Layer      : 5V Power
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D17
+    D33
+*************************************************************
+
+*************************************************************
+Generating : Top Pad Master
+      File : RF_Filtering_Test.GPT
+
+    Adding Layer      : Signal 1
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D14
+    D17
+    D18
+    D19
+    D21
+    D24
+    D28
+    D29
+    D30
+    D33
+*************************************************************
+
+*************************************************************
+Generating : Top Paste
+      File : RF_Filtering_Test.GTP
+
+    Adding Layer      : Top Paste
+
+    Adding Layer      : Signal 1
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D13
+    D14
+    D15
+    D16
+    D17
+    D18
+    D19
+    D20
+    D21
+*************************************************************
+
+*************************************************************
+Generating : Top Solder
+      File : RF_Filtering_Test.GTS
+
+    Adding Layer      : Top Solder
+
+    Adding Layer      : Signal 1
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D14
+    D17
+    D18
+    D19
+    D21
+    D22
+    D23
+    D24
+    D25
+    D26
+*************************************************************
+
+*************************************************************
+Generating : Top Assembly
+      File : RF_Filtering_Test.GM13
+
+    Adding Layer      : Top Assembly
+
+
+Used DCodes :
+    D11
+    D37
+*************************************************************
+
+*************************************************************
+Generating : Bottom 3D Body
+      File : RF_Filtering_Test.GM5
+
+    Adding Layer      : Bottom 3D Body
+
+
+Used DCodes :
+*************************************************************
+
+*************************************************************
+Generating : Signal 2
+      File : RF_Filtering_Test.G2
+
+    Adding Layer      : Signal 2
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D12
+    D34
+*************************************************************
+
+*************************************************************
+Generating : 3.3V Power
+      File : RF_Filtering_Test.G3
+
+    Adding Layer      : 3.3V Power
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D33
+    D34
+*************************************************************
+
+*************************************************************
+Generating : Bottom Solder
+      File : RF_Filtering_Test.GBS
+
+    Adding Layer      : Bottom Solder
+
+    Adding Layer      : 5V Power
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D17
+    D26
+*************************************************************
+
+*************************************************************
+Generating : Bottom Paste
+      File : RF_Filtering_Test.GBP
+
+    Adding Layer      : Bottom Paste
+
+    Adding Layer      : 5V Power
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D17
+*************************************************************
+
+*************************************************************
+Generating : Route Tool Path
+      File : RF_Filtering_Test.GM2
+
+    Adding Layer      : Route Tool Path
+
+
+Used DCodes :
+*************************************************************
+
+*************************************************************
+Generating : Dimensions
+      File : RF_Filtering_Test.GM3
+
+    Adding Layer      : Dimensions
+
+
+Used DCodes :
+*************************************************************
+
+*************************************************************
+Generating : Bottom Component Center
+      File : RF_Filtering_Test.GM24
+
+    Adding Layer      : Bottom Component Center
+
+
+Used DCodes :
+*************************************************************
+
+*************************************************************
+Generating : 5V Power
+      File : RF_Filtering_Test.GBL
+
+    Adding Layer      : 5V Power
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D17
+    D33
+    D34
+    D35
+*************************************************************
+
+*************************************************************
+Generating : GND 2
+      File : RF_Filtering_Test.G4
+
+    Adding Layer      : GND 2
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D33
+    D35
+*************************************************************
+
+*************************************************************
+Generating : Bottom Assembly
+      File : RF_Filtering_Test.GM14
+
+    Adding Layer      : Bottom Assembly
+
+
+Used DCodes :
+*************************************************************
+
+*************************************************************
+Generating : Top Courtyard
+      File : RF_Filtering_Test.GM15
+
+    Adding Layer      : Top Courtyard
+
+
+Used DCodes :
+    D11
+    D37
+    D38
+*************************************************************
+
+*************************************************************
+Generating : GND 1
+      File : RF_Filtering_Test.G1
+
+    Adding Layer      : GND 1
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D33
+    D35
+*************************************************************
+
+*************************************************************
+Generating : Signal 1
+      File : RF_Filtering_Test.GTL
+
+    Adding Layer      : Signal 1
+
+    Adding Layer      : Multi-Layer
+
+
+Used DCodes :
+    D10
+    D12
+    D14
+    D17
+    D18
+    D19
+    D21
+    D24
+    D27
+    D28
+    D29
+    D30
+    D31
+    D32
+    D33
+    D34
+    D35
+*************************************************************
+
+*************************************************************
+Generating : Bottom Overlay
+      File : RF_Filtering_Test.GBO
+
+    Adding Layer      : Bottom Overlay
+
+
+Used DCodes :
+*************************************************************
+
+*************************************************************
+Generating : Board
+      File : RF_Filtering_Test.GM1
+
+    Adding Layer      : Board
+
+
+Used DCodes :
+    D36
+*************************************************************
+
+*************************************************************
+Generating : Drill Drawing
+      File : RF_Filtering_Test.GD1
+
+    Adding Drill Pair : Signal 1-5V Power
+
+    Adding Layer      : Drill Drawing
+
+
+Used DCodes :
+    D39
+*************************************************************
+
+*************************************************************
+Generating : Drill Guide
+      File : RF_Filtering_Test.GG1
+
+    Adding Drill Pair : Signal 1-5V Power
+
+    Adding Layer      : Drill Guide
+
+
+Used DCodes :
+    D39
+*************************************************************
+
+*************************************************************
+Generating : Profile
+      File : RF_Filtering_Test.GM
+
+
+Used DCodes :
+    D40
+*************************************************************
+
